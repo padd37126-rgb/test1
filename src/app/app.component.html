@@ -1,0 +1,102 @@
+<div style="min-height: 100vh; padding: 3%; background-size: contain; background-color: lightskyblue;">
+<div>
+  <h2 style="text-align: center;">{{locationsData?.DatasetDescription}}</h2>
+  <div style="text-align: center;">
+    <span>{{locationsData?.LocationsName}}</span>
+  </div>
+<h1>當前選擇區域:{{nameChoose}}</h1>
+  <div>
+    @for(location of locationArray; track $index){
+     <button (click)="weather(location)"
+     style="margin: 2px; border-radius: 5px; width: 15%;height: 5vh; background-color: rgba(0, 0, 0, 0.5); color: white; font-size: 1.2em;">
+     {{location.LocationName}}</button>
+
+    }
+
+  </div>
+
+  <br><br>
+  <div>
+    @for (weather of locationWeather; track $index){
+      <button (click)="item(weather)" style="margin: 2px; border: 2px #000 solid; width: 15%; height: 5vh; background-color: rgba(0, 0, 0, 0.5); color: white; font-size: 1.2em;">
+        {{weather.ElementName}}
+      </button>
+    }
+    <h2>{{elementName}}</h2>
+
+    <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+    @for (time of element?.Time; track $index){
+      <div style="display: flex;">
+      <div style="border: 3px #000 solid; margin: 1%; width: 300px; height: 100px; margin: 5px; background-color: rgba(255, 255, 255, 0.5); border-radius: 5%; padding: 5%; font-size: 1em; font-weight: bold;"
+        >
+      @if(time.DataTime){
+        <h4>時間:{{time.DataTime}}</h4>}
+      @if (time.StartTime) {
+        <h4 style="font-size: 12px;">開始時間:{{time.StartTime}}</h4>}
+      @if (time.EndTime){
+        <h4 style="font-size: 12px;">結束時間:{{time.EndTime}}</h4>}
+      @if (time.ElementValue[0].ApparentTemperature){
+        <h4>體感溫度:{{time.ElementValue[0].ApparentTemperature}}</h4>}
+
+      @if (time.ElementValue[0].DewPoint){
+        <h4>露點溫度:{{time.ElementValue[0].DewPoint}}</h4>}
+
+      @if(time.ElementValue[0].Temperature){
+        <h4>溫度:{{time.ElementValue[0].Temperature}}</h4>}
+
+      @if (time.ElementValue[0].RelativeHumidity){
+        <h4>相對濕度:{{time.ElementValue[0].RelativeHumidity}}</h4>}
+
+      @if (time.ElementValue[0].ComfortIndex){
+        <h4>舒適度指數:{{time.ElementValue[0].ComfortIndex}}</h4>}
+
+      @if (time.ElementValue[0].ComfortIndexDescription){
+        <h4>舒適度描述:{{time.ElementValue[0].ComfortIndexDescription}}</h4>}
+
+      @if (time.ElementValue[0].WindSpeed){
+        <h4>風速:{{time.ElementValue[0].WindSpeed}}</h4>}
+      @if (time.ElementValue[0].BeaufortScale){
+        <h4>蒲福氏風級{{time.ElementValue[0].BeaufortScale}}</h4>}
+
+      @if(time.ElementValue[0].WindDirection){
+        <h4>風向:{{time.ElementValue[0].WindDirection}}</h4>}
+
+      @if (time.ElementValue[0].ProbabilityOfPrecipitation){
+        <h4>降雨機率:{{time.ElementValue[0].ProbabilityOfPrecipitation}}</h4>}
+
+      @if (time.ElementValue[0].Weather){
+        <h4>天氣:{{time.ElementValue[0].Weather}}</h4>}
+
+      @if (time.ElementValue[0].Weathercode){
+      <h4>天氣代碼:{{time.ElementValue[0].WeatherCode}}</h4>}
+
+      @if(time.ElementValue[0].WeatherDescription){
+        <h4 style="font-size: 10px;">天氣描述:{{time.ElementValue[0].WeatherDescription}}</h4>}
+      </div>
+      </div>
+    }
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- @for(data of location.WeatherElement; track $index){
+        @if (data.ElementName){
+          {{data.ElementName}}
+        }
+      } -->
